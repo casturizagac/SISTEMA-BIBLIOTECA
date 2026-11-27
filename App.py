@@ -1,11 +1,14 @@
 import os
+from flask_jwt_extended import JWTManager, create_access_token, jwt_required, get_jwt
 from dotenv import load_dotenv
 from flask import Flask, request, jsonify, render_template
 from flask_mysqldb import MySQL
+from werkzeug.security import check_password_hash
 
 load_dotenv(override=True)
 
 app = Flask(__name__)
+jwt = JWTManager(app)
 
 # Conexion a la BD
 app.config['MYSQL_HOST'] = os.environ['DB_HOST']
@@ -13,8 +16,32 @@ app.config['MYSQL_USER']= os.environ['DB_USER']
 app.config['MYSQL_PASSWORD'] = os.environ['DB_PASSWORD']
 app.config['MYSQL_DB'] = os.environ['DB_NAME']
 app.config['MYSQL_CURSORCLASS'] = 'DictCursor'
+app.config['JWT_SECRET_KEY']= os.environ['JWT_SECRET']
 
 mysql = MySQL(app)
+
+@app.route('/login', methods=['POST'])
+def login():
+    data = request.get_json()
+
+    username = data['username']
+    password = data['password']
+
+    cursor = mysql.connection.cursor()
+
+    sql = "SELECT * FROM usuario WHERE username = %s AND activo = 1"
+    cursor.execute(sql, (username,))
+
+    usuario = cursor.fetchone()
+    cursor.close()
+
+    if usuario and check_password_hash(usuario['password_hash'], password):
+
+        token = create_access_token(identity=str(usuario['id_usuario']), additional_claims={"rol": usuario['rol']})
+
+        return jsonify(access_token=token)
+
+    return jsonify({"error": "Credenciales incorrectas"}), 401
 
 @app.route('/')
 def inicio():
@@ -27,6 +54,7 @@ def lista_de_libros():
 
 @app.route('/registrar-libro')
 def registro_de_libros():
+
     return render_template("registrar_libro.html")
 
 @app.route('/buscar-libro')
@@ -44,7 +72,7 @@ def listado_de_prestamos():
 
 
 # GET /api/libros/
-@app.route('/api/libros/', methods = ['GET'])
+@app.route('/api/libros', methods = ['GET'])
 def listar_libros():
     cursor = mysql.connection.cursor()
     sql = "SELECT * FROM libros"
@@ -68,7 +96,17 @@ def listar_libro(id):
 
 # POST /api/libros   para registrar un libro
 @app.route('/api/libros', methods=['POST'])
+@jwt_required()
 def registrar_libro():
+
+    rol = get_jwt()['rol']
+    if rol != 'admin':
+        return jsonify({"error":"no tiene permiso para registrar libros"}),403
+    datos= request.json(silent=True)
+
+    token = request.headers.get('Authorization')
+    #if token != 'Bearer 12345':
+        #return jsonify({"error":"no autorizado"}),401
     datos = request.get_json(silent=True)
 
     titulo = datos.get('titulo')
