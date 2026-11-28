@@ -1,14 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block titulo %}
+Listar libros
+{% endblock %}
+
+{% block contenido %}
     <h1>Listado de libros</h1>
 
 <button onclick="listarLibros()">Lista de Libros</button>
+<p>
+
+</p>
+<p></p>
 
 <table border="">
     <thead>
@@ -23,6 +26,8 @@
 
     <tbody id="tablaLibros"></tbody>
 </table>
+{% endblock %}
+
+{% block scripts %}
 <script src="/static/biblioteca.js"></script>
-</body>
-</html>
+{% endblock %}

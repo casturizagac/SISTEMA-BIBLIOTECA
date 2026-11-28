@@ -43,10 +43,14 @@ def login():
 
     return jsonify({"error": "Credenciales incorrectas"}), 401
 
-@app.route('/')
-def inicio():
+#@app.route('/')
+#def inicio():
     #return f"Conexion  BD biblioteca funcionando!!!!"
-    return jsonify({"mensaje":"API Biblioteca funcionando"})
+    #return jsonify({"mensaje":"API Biblioteca funcionando"})
+
+@app.route('/inicio')
+def inicio():
+    return render_template('inicio.html')
 
 @app.route('/libros')
 def lista_de_libros():
@@ -68,7 +72,7 @@ def pagina_modificar_libro(id):
 
 @app.route('/prestamos')
 def listado_de_prestamos():
-    return render_template("Lista-prestamos.html")
+    return render_template("prestamo.html")
 
 
 # GET /api/libros/

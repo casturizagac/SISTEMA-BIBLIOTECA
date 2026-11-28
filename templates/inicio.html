@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Bienvenido a la Biblioteca
+{% endblock %}
+
+{% block contenido %}
+
+<div class="p-5 mb-4 bg-light rounded-3 text-center">
+    <h1 class="display-5 fw-bold">Bienvenido al Sistema Biblioteca</h1>
+
+    <p class="fs-5">
+        Administra los libros y préstamos de manera sencilla.
+    </p>
+
+    <a href="/libros" class="btn btn-primary btn-lg">
+        Ver libros
+    </a>
+
+    <a href="/registrar-libro" class="btn btn-success btn-lg">
+        Registrar libro
+    </a>
+    <a href="/buscar-libro" class="btn btn-success btn-lg">
+        Buscar libro
+    </a>
+    <a href="/modificar-libro" class="btn btn-success btn-lg">
+        Modificar libro
+    </a>
+    <a href="/prestamos" class="btn btn-success btn-lg">
+        Prestamos
+    </a>
+</div>
+
+{% endblock %}

@@ -1,11 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block titulo %}
+Modificar libro
+{% endblock %}
+
+{% block contenido %}
     
 <h2>Modificar libro</h2>
 
@@ -29,11 +28,11 @@
 
 <a href="/libros">Volver al listado</a>
 
-<script src="{{ url_for('static', filename='biblioteca.js') }}"></script>
+{% endblock %}
 
-<script>
+{% block scripts %}
+<script src="{{ url_for('static', filename='biblioteca.js') }}">
     cargarLibroEditar();
+    modificarLibro();
 </script>
-
-</body>
-</html>
+{% endblock %}

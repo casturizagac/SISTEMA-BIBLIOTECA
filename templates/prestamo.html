@@ -1,45 +1,79 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biblioteca - Gestión de préstamos</title>
-    <script src="{{ url_for('static', filename='biblioteca.js') }}" defer></script>
-</head>
-<body>
-<main>
-    <h1>Biblioteca</h1>
-    <p class="subtitulo">Registro y devolución de préstamos</p>
 
-    <section>
-        <h2>Nuevo préstamo</h2>
-        <form id="formPrestamo">
-            <label for="libro">Libro disponible</label>
-            <select id="libro" required>
+{% extends "base.html" %}
+
+{% block titulo %}
+Préstamos
+{% endblock %}
+
+{% block contenido %}
+
+<p class="subtitulo">Registro y devolución de préstamos</p>
+
+<section class="card shadow p-4 mb-4">
+    <h2>Nuevo préstamo</h2>
+
+    <form id="formPrestamo">
+
+        <div class="mb-3">
+            <label for="libro" class="form-label">Libro disponible</label>
+            <select id="libro" class="form-select" required>
                 <option value="">Cargando libros...</option>
             </select>
-
-            <label for="estudiante">Nombre del estudiante</label>
-            <input id="estudiante" type="text" maxlength="100" required
-                   placeholder="Ej. María Quispe">
-
-            <button id="btnRegistrar" type="submit">Registrar préstamo</button>
-        </form>
-    </section>
-
-    <p id="mensaje" role="status" aria-live="polite"></p>
-
-    <section>
-        <h2>Préstamos pendientes</h2>
-        <div class="tabla">
-            <table>
-                <thead>
-                    <tr><th>ID</th><th>Libro</th><th>Estudiante</th><th>Acción</th></tr>
-                </thead>
-                <tbody id="tablaPrestamos"></tbody>
-            </table>
         </div>
-    </section>
-</main>
-</body>
-</html>
+
+        <div class="mb-3">
+            <label for="estudiante" class="form-label">Nombre del estudiante</label>
+            <input id="estudiante" type="text" maxlength="100"
+                   class="form-control" required
+                   placeholder="Ej. María Quispe">
+        </div>
+
+        <button id="btnRegistrar" type="submit" class="btn btn-primary">
+            Registrar préstamo
+        </button>
+
+    </form>
+</section>
+
+<p id="mensaje" role="status" aria-live="polite"></p>
+
+<section class="card shadow p-4">
+    <h2>Préstamos pendientes</h2>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Libro</th>
+                    <th>Estudiante</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaPrestamos"></tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='biblioteca.js') }}"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+        cargarLibros();
+        cargarPrestamos();
+
+        document.getElementById("formPrestamo").addEventListener("submit", function(event) {
+            event.preventDefault();
+            registrarPrestamo();
+        });
+
+    });
+</script>
+{% endblock %}
+
